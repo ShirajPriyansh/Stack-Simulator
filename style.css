@@ -1,0 +1,233 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background-color: #f4f7fa;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+h1, h2 {
+    color: #333;
+    text-align: center;
+    margin-top: 0;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.controls input[type="number"] {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    width: 120px;
+    text-align: center;
+}
+
+.controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.controls button:hover {
+    background-color: #0056b3;
+}
+
+.controls button#popBtn { background-color: #dc3545; }
+.controls button#popBtn:hover { background-color: #c82333; }
+.controls button#peekBtn { background-color: #ffc107; color: #333; }
+.controls button#peekBtn:hover { background-color: #e0a800; }
+.controls button#clearBtn { background-color: #6c757d; }
+.controls button#clearBtn:hover { background-color: #5a6268; }
+
+
+.message-area {
+    background-color: #e9ecef;
+    border-radius: 5px;
+    padding: 10px 15px;
+    text-align: center;
+    min-height: 25px;
+    color: #333;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.stack-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.stack-display {
+    border: 2px solid #5cb85c;
+    min-height: 150px;
+    width: 150px;
+    display: flex;
+    flex-direction: column-reverse; /* Items appear to stack upwards */
+    gap: 2px;
+    padding: 5px;
+    background-color: #e6ffe6;
+    border-radius: 5px;
+    position: relative;
+}
+
+.stack-element {
+    background-color: #8cff8c;
+    border: 1px solid #4CAF50;
+    padding: 10px 0;
+    text-align: center;
+    color: #333;
+    font-weight: bold;
+    border-radius: 3px;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.stack-element.popped {
+    animation: fadeOut 0.3s ease-in forwards;
+}
+
+.stack-element.peeked {
+    background-color: #ffe066; /* Highlight for peek */
+    border-color: #ffc107;
+}
+
+.stack-pointer {
+    position: absolute;
+    top: -15px; /* Adjust based on desired position above the stack */
+    right: calc(50% - 25px); /* Center relative to stack width (150px / 2 - 25px for TOP width) */
+    background-color: #f0ad4e;
+    color: white;
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.8em;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transform: translateY(-100%); /* Position above the stack */
+    opacity: 0; /* Hidden by default if stack is empty */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.stack-display:not(:empty) + .stack-pointer {
+    opacity: 1;
+    transform: translateY(0%);
+    /* Adjust top position based on how many elements are in the stack
+       This is a bit tricky with pure CSS. We'll handle exact positioning in JS
+       For now, it's just a general indicator. */
+}
+
+.array-representation {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.array-display {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Allow wrapping if many elements */
+    gap: 5px;
+    min-height: 50px;
+    padding: 10px;
+    border: 2px solid #6c757d;
+    background-color: #e9ecef;
+    border-radius: 5px;
+}
+
+.array-cell {
+    width: 40px;
+    height: 40px;
+    background-color: #adb5bd;
+    border: 1px solid #495057;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    border-radius: 3px;
+    font-size: 0.9em;
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.array-cell.empty {
+    background-color: #e0e0e0;
+    color: #666;
+    border-color: #ccc;
+    font-style: italic;
+    font-weight: normal;
+}
+
+.array-cell.highlight {
+    background-color: #007bff;
+    border-color: #0056b3;
+    color: white;
+    box-shadow: 0 0 8px rgba(0, 123, 255, 0.7);
+    animation: highlight 0.5s forwards;
+}
+
+.array-cell.popped-cell {
+    animation: fadeOutCell 0.3s ease-in forwards;
+}
+
+.array-index {
+    position: absolute;
+    bottom: -18px;
+    font-size: 0.7em;
+    color: #555;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes fadeOutCell {
+    from { opacity: 1; background-color: #dc3545; color: white; }
+    to { opacity: 0; background-color: #e0e0e0; color: #666; transform: scale(0.8); }
+}
+
+@keyframes highlight {
+    0% { transform: scale(1); box-shadow: 0 0 8px rgba(0, 123, 255, 0.7); }
+    50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(0, 123, 255, 1); }
+    100% { transform: scale(1); box-shadow: 0 0 8px rgba(0, 123, 255, 0.7); }
+}
