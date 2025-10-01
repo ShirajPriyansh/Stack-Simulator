@@ -231,3 +231,64 @@ h1, h2 {
     50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(0, 123, 255, 1); }
     100% { transform: scale(1); box-shadow: 0 0 8px rgba(0, 123, 255, 0.7); }
 }
+
+/* ... existing style.css content ... */
+
+.definition-box {
+    background-color: #eaf6ff; /* Light blue background */
+    border: 1px solid #a0d8ff;
+    border-left: 5px solid #007bff; /* Blue left border for emphasis */
+    border-radius: 8px;
+    padding: 20px 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.definition-box h2 {
+    color: #0056b3;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.6em;
+    text-align: left;
+}
+.definition-box h4 {
+    color: #0056b3;
+}
+
+.definition-box p {
+    font-size: 1.05em;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.definition-box ul {
+    list-style-type: disc;
+    padding-left: 25px;
+    margin-top: 15px;
+    color: #444;
+}
+
+.definition-box ul li {
+    margin-bottom: 5px;
+    font-size: 0.95em;
+}
+
+.definition-box strong {
+    color: #007bff; /* Highlight key terms */
+}
+
+/* Optional: To better align the stack and array horizontally */
+.visualization-area {
+    display: flex;
+    justify-content: space-around; /* Distribute space evenly */
+    align-items: flex-start; /* Align items to the top */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    gap: 30px; /* Space between stack and array */
+    margin-top: 20px;
+}
+
+.stack-container, .array-representation {
+    flex: 1; /* Allow them to grow and shrink */
+    min-width: 250px; /* Ensure they don't get too small */
+}

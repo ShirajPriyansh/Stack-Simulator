@@ -10,28 +10,44 @@
     <div class="container">
         <h1>Stack (Array Implementation)</h1>
 
+        <div class="definition-box">
+            <h2>What is a Stack?</h2>
+            <p>A "Stack" is a linear data structure that follows a particular order in which operations are performed. The order is "LIFO" (Last In, First Out).</p>
+            <p>Imagine a stack of plates: you can only add a new plate to the top, and you can only remove the topmost plate.</p>
+            <h4>Operations:</h4>
+            <ul>
+                <li><strong>Push:</strong> Adds an element to the top of the stack.</li>
+                <li><strong>Pop:</strong> Removes the top element from the stack.</li>
+                <li><strong>Peek:</strong> Returns the top element of the stack without removing it.</li>
+                <li><strong>IsEmpty:</strong> Checks if the stack has any elements.</li>
+            </ul>
+            <h6><a href="https://en.wikipedia.org/wiki/Stack_(abstract_data_type)" target="_blank">Read more about stack</a></h6>
+        </div>
+
         <div class="controls">
             <input type="number" id="inputValue" placeholder="Enter value">
             <button id="pushBtn">Push</button>
             <button id="popBtn">Pop</button>
-            <button id="peekBtn">Top</button>
+            <button id="peekBtn">Peek</button>
             <button id="clearBtn">Clear</button>
         </div>
 
         <div class="message-area" id="messageArea"></div>
 
-        <div class="stack-container">
-            <h2>Stack</h2>
-            <div id="stackDisplay" class="stack-display">
-                <!-- Stack elements will be rendered here -->
+        <div class="visualization-area">
+            <div class="stack-container">
+                <h2>Stack</h2>
+                <div id="stackDisplay" class="stack-display">
+                    <!-- Stack elements will be rendered here -->
+                </div>
+                <div class="stack-pointer">TOP</div>
             </div>
-            <div class="stack-pointer">TOP</div>
-        </div>
-        
-        <div class="array-representation">
-            <h2>Array Representation</h2>
-            <div id="arrayDisplay" class="array-display">
-                <!-- Array elements will be rendered here -->
+            
+            <div class="array-representation">
+                <h2>Array Representation</h2>
+                <div id="arrayDisplay" class="array-display">
+                    <!-- Array elements will be rendered here -->
+                </div>
             </div>
         </div>
     </div>
